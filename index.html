@@ -468,6 +468,9 @@ mostrarCarregamento();
         document.getElementById("btnEntrar").disabled = false;
         
         if(res.status === "sucesso") {
+          await new Promise(function(resolve) {
+  mostrarBoasVindas2027(email, resolve);
+});
           document.getElementById("txtNomeHeader").innerText = res.matricula + " - " + res.nome;
          
           // MOSTRAR A TELA ANTES DE INICIAR AS ANIMAÇÕES
