@@ -426,7 +426,26 @@ function formatarDinheiro(valor) {
         if(acaoOK) acaoOK();
       };
     }
+// MENSAGEM ESPECIAL DE ANO NOVO 2027
+function mostrarBoasVindas2027(email, aoContinuar) {
 
+  var chave = "CMR_FELIZ_2027_" + email.toLowerCase();
+
+  if (localStorage.getItem(chave)) {
+    if (aoContinuar) aoContinuar();
+    return;
+  }
+
+  abrirModal(
+    "🎉 FELIZ 2027!",
+    "A CMR BRASIL deseja a todos os colaboradores e seus familiares um ano repleto de saúde, paz, conquistas e prosperidade! Que juntos possamos construir mais um ano de grandes realizações! 🥂",
+    "sucesso",
+    function() {
+      localStorage.setItem(chave, "sim");
+      if (aoContinuar) aoContinuar();
+    }
+  );
+}
     window.onload = function() {
       var barra = document.getElementById("minhaBarra");
       var p = 0;
